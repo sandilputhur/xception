@@ -62,7 +62,7 @@ h1{z-index:1;top:calc(38px + clamp(56px,6.4vw,88px));left:0;right:0;text-align:c
 .strip{padding:24px var(--g)}
 .strip .in{max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:16px 36px}
 .strip b{display:block;font-size:clamp(34px,4.2vw,52px);line-height:1.08}
-.strip .go{margin-left:auto}
+.strip .go{margin:0 200px 0 auto}
 
 
 /* live count: one dancer for each group */
@@ -118,12 +118,12 @@ h1{z-index:1;top:calc(38px + clamp(56px,6.4vw,88px));left:0;right:0;text-align:c
 .reg ul{margin:14px 0 26px}.reg li{padding:10px 0;border-bottom:2px solid #ffffff38}
 [aria-disabled=true]{opacity:.6;pointer-events:none}
 footer{padding:24px var(--g);border-top:2px solid #ffffff26}
-footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px;align-items:baseline}
+footer .in{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline}
 footer b{font-size:26px}
 
 /* chat */
 #ask{position:fixed;z-index:8;right:22px;bottom:22px;display:flex;align-items:center;gap:10px;min-height:60px;padding:6px 24px 6px 14px;border:0;border-radius:30px;background:var(--ink);color:#fff;box-shadow:0 0 0 2px #fff;font:600 19px/1 var(--f);cursor:pointer;transition:transform .2s,visibility .2s}
-#ask:hover{transform:translateY(-2px)}#ask.off{transform:translateY(160%);visibility:hidden}
+#ask:hover{transform:translateY(-2px)}
 .who{width:34px;height:46px;flex:none;fill:none;stroke:var(--teal);stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
 .who circle{fill:var(--teal);stroke:none}
 #chat{position:fixed;z-index:20;inset:auto 22px 22px auto;margin:0;width:min(410px,calc(100vw - 44px));height:min(640px,calc(100dvh - 44px));max-width:none;max-height:none;padding:0;border:0;border-radius:28px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 0 0 2px #fff,0 18px 60px #2a225059}
@@ -175,8 +175,9 @@ footer b{font-size:26px}
  .bar{position:fixed;z-index:9;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;padding:8px;border-radius:35px;background:var(--ink);color:#fff;box-shadow:0 0 0 2px #fff;transition:transform .2s,visibility .2s}
  .bar.off{transform:translateY(130%);visibility:hidden}
  .bar .fill{flex:1}.bar .btn{padding:8px 16px;font-size:18px;white-space:nowrap}
- footer{padding-bottom:100px}
- #ask{display:none}
+ footer{padding-bottom:172px}
+ #ask{right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));min-height:48px;padding:2px 20px 2px 12px;font-size:18px}
+ #bar:not(.off)~#ask{transform:translateY(-82px)}
  #chat{inset:0 0 auto 0;width:100%;height:var(--vh,100dvh);border-radius:0;box-shadow:none}
  #chat small{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
  html:has(#chat[open]){overflow:hidden}
@@ -203,7 +204,7 @@ footer b{font-size:26px}
 <section class="band sky strip" id="first" aria-label="Registration deadline">
   <div class="in">
     <div>Register by<b>January 6, 2027</b></div>
-    <div class="go"><a class="btn fill" data-form href="https://forms.gle/hLpri5KsxQL2JVMX9">Register your group</a><a class="btn" href="#rules">See the rules</a><button type="button" class="btn" data-ask hidden>Ask a question</button></div>
+    <div class="go"><a class="btn fill" data-form href="https://forms.gle/hLpri5KsxQL2JVMX9">Register your group</a><a class="btn" href="#rules">See the rules</a></div>
   </div>
 </section>
 
@@ -264,7 +265,7 @@ footer b{font-size:26px}
 </section>
 
 <footer class="navy"><div class="in"><b>XCEPTION</b><span>Melange 2027, SJCC Cultural Fest</span></div></footer>
-<div class="bar off" id="bar"><a class="btn fill" data-form href="https://forms.gle/hLpri5KsxQL2JVMX9">Register</a><button type="button" class="btn" data-ask hidden>Ask</button><a class="btn" href="#advance">Call us</a></div>
+<div class="bar off" id="bar"><a class="btn fill" data-form href="https://forms.gle/hLpri5KsxQL2JVMX9">Register</a><a class="btn" href="#advance">Call us</a></div>
 
 <button type="button" id="ask" aria-haspopup="dialog" hidden><svg class="who" viewBox="-4 0 108 150" aria-hidden="true"></svg>Ask a question</button>
 <dialog id="chat" aria-labelledby="chatHead">
@@ -331,7 +332,7 @@ const tick=()=>{const d=day(),L=$('left');$('days').classList.toggle('txt',d<1);
 tick();setInterval(tick,6e4);
 
 /* the phone buttons step aside where the page already shows a register button */
-const near=new Set(),io=new IntersectionObserver(es=>{for(const e of es)near[e.isIntersecting?'add':'delete'](e.target);$('bar').classList.toggle('off',near.size>0);$('ask').classList.toggle('off',near.has($('first'))||near.has($('register')))});
+const near=new Set(),io=new IntersectionObserver(es=>{for(const e of es)near[e.isIntersecting?'add':'delete'](e.target);$('bar').classList.toggle('off',near.size>0)});
 for(const e of[document.querySelector('.hero'),$('first'),$('register')])io.observe(e);
 
 /* chat */
