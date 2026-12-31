@@ -121,6 +121,33 @@ footer{padding:24px var(--g);border-top:2px solid #ffffff26}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px;align-items:baseline}
 footer b{font-size:26px}
 
+/* chat */
+#ask{position:fixed;z-index:8;right:22px;bottom:22px;display:flex;align-items:center;gap:10px;min-height:60px;padding:6px 24px 6px 14px;border:0;border-radius:30px;background:var(--ink);color:#fff;box-shadow:0 0 0 2px #fff;font:600 19px/1 var(--f);cursor:pointer;transition:transform .2s,visibility .2s}
+#ask:hover{transform:translateY(-2px)}#ask.off{transform:translateY(160%);visibility:hidden}
+.who{width:34px;height:46px;flex:none;fill:none;stroke:var(--teal);stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.who circle{fill:var(--teal);stroke:none}
+#chat{position:fixed;z-index:20;inset:auto 22px 22px auto;margin:0;width:min(410px,calc(100vw - 44px));height:min(640px,calc(100dvh - 44px));max-width:none;max-height:none;padding:0;border:0;border-radius:28px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 0 0 2px #fff,0 18px 60px #2a225059}
+#chat[open]{display:flex;flex-direction:column}
+#chat header{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px;background:var(--ink);color:#fff}
+#chat h2{flex:1;font-size:22px;letter-spacing:0;line-height:1.15}
+#chat header button,#send{display:grid;place-items:center;width:48px;height:48px;flex:none;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+#chat header button:focus-visible{outline-color:#fff;outline-offset:-3px}
+#chat header button svg,#send svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px 16px}
+#log p{max-width:86%;padding:11px 16px;border-radius:20px 20px 20px 6px;background:#dff4f8;font-size:17px;line-height:1.4;white-space:pre-line;overflow-wrap:anywhere;text-wrap:wrap}
+#log .me{align-self:flex-end;border-radius:20px 20px 6px 20px;background:var(--ink);color:#fff}
+#log p a{font-weight:700}#log a[href^=tel]{white-space:nowrap}
+#log .wait{display:flex;align-items:center;gap:10px;font-weight:600}
+.wait .who{stroke:var(--ink);width:30px;height:40px}.wait .who circle{fill:var(--ink)}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+#chips button{min-height:44px;padding:6px 16px;border:2px solid var(--ink);border-radius:22px;background:#fff;color:inherit;font:600 16px/1.15 var(--f);cursor:pointer}
+#chips button:hover{background:var(--sky)}
+#say{display:flex;gap:8px;padding:10px 12px 4px}
+#say input{flex:1;height:50px;padding:0 18px;border:2px solid var(--ink);border-radius:25px;background:#fff;color:inherit;font:500 17px/1 var(--f)}
+#say input::placeholder{color:#5f5a80;opacity:1}
+#send{width:50px;height:50px;background:var(--ink);color:#fff}#send:disabled{opacity:.45;cursor:default}
+#chat small{padding:4px 16px 12px;text-align:center;font-size:14px;line-height:1.3;text-wrap:balance}
+
 /* always-in-reach buttons on phones */
 .bar{display:none}
 .hop{animation:hop .3s cubic-bezier(.3,0,.3,1)}
@@ -147,10 +174,14 @@ footer b{font-size:26px}
  .people a{padding:16px 20px}
  .bar{position:fixed;z-index:9;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;padding:8px;border-radius:35px;background:var(--ink);color:#fff;box-shadow:0 0 0 2px #fff;transition:transform .2s,visibility .2s}
  .bar.off{transform:translateY(130%);visibility:hidden}
- .bar .fill{flex:1}.bar .btn{padding:8px 18px}
+ .bar .fill{flex:1}.bar .btn{padding:8px 16px;font-size:18px;white-space:nowrap}
  footer{padding-bottom:100px}
+ #ask{display:none}
+ #chat{inset:0 0 auto 0;width:100%;height:var(--vh,100dvh);border-radius:0;box-shadow:none}
+ #chat small{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ html:has(#chat[open]){overflow:hidden}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hop{animation:none}.btn,.bar,.people a{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hop{animation:none}.btn,.bar,.people a,#ask{transition:none}}
 </style>
 </head>
 <body>
@@ -172,7 +203,7 @@ footer b{font-size:26px}
 <section class="band sky strip" id="first" aria-label="Registration deadline">
   <div class="in">
     <div>Register by<b>January 6, 2027</b></div>
-    <div class="go"><a class="btn fill" data-form href="https://forms.gle/hLpri5KsxQL2JVMX9">Register your group</a><a class="btn" href="#rules">See the rules</a></div>
+    <div class="go"><a class="btn fill" data-form href="https://forms.gle/hLpri5KsxQL2JVMX9">Register your group</a><a class="btn" href="#rules">See the rules</a><button type="button" class="btn" data-ask hidden>Ask a question</button></div>
   </div>
 </section>
 
@@ -227,13 +258,23 @@ footer b{font-size:26px}
     <div id="prep">
       <p>Keep these ready for the form</p>
       <ul><li>Your email ID</li><li>Name of the college</li><li>Number of participants</li><li>Name and contact number of the person accompanying the group</li></ul>
-      <div class="go"><a class="btn fill" data-form href="https://forms.gle/hLpri5KsxQL2JVMX9">Open the form</a></div>
+      <div class="go"><a class="btn fill" data-form href="https://forms.gle/hLpri5KsxQL2JVMX9">Open the form</a><button type="button" class="btn" data-ask hidden>Ask a question</button></div>
     </div>
   </div>
 </section>
 
 <footer class="navy"><div class="in"><b>XCEPTION</b><span>Melange 2027, SJCC Cultural Fest</span></div></footer>
-<div class="bar off" id="bar"><a class="btn fill" data-form href="https://forms.gle/hLpri5KsxQL2JVMX9">Register</a><a class="btn" href="#advance">Call us</a></div>
+<div class="bar off" id="bar"><a class="btn fill" data-form href="https://forms.gle/hLpri5KsxQL2JVMX9">Register</a><button type="button" class="btn" data-ask hidden>Ask</button><a class="btn" href="#advance">Call us</a></div>
+
+<button type="button" id="ask" aria-haspopup="dialog" hidden><svg class="who" viewBox="-4 0 108 150" aria-hidden="true"></svg>Ask a question</button>
+<dialog id="chat" aria-labelledby="chatHead">
+  <header><svg class="who" viewBox="-4 0 108 150" aria-hidden="true"></svg><h2 id="chatHead">Ask about the competition</h2>
+    <button type="button" id="shut" aria-label="Close the chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+  <div id="log" role="log" aria-label="Chat" tabindex="0"></div>
+  <form id="say"><input id="q" maxlength="400" autocomplete="off" enterkeyhint="send" placeholder="Type your question" aria-label="Your question">
+    <button id="send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></form>
+  <small>For ages 18 and over. AI answers can be wrong, so call us to be sure. Google may read chats, so don't share personal details.</small>
+</dialog>
 
 <script>
 {
@@ -242,6 +283,8 @@ const VENUE="";
 /* gives only the number of forms sent, nothing about who sent them */
 const COUNT_URL="https://script.google.com/macros/s/AKfycbzMTLdQRuqXmKqXjvMSYLJ5Q5O-fGSsX_cy7agSylEbGWLM_TmHpKCCkHTOwPon2BSu/exec";
 const MIN=5;
+/* the private script that asks the AI. The chat stays hidden while this is empty */
+const CHAT_URL="https://script.google.com/macros/s/AKfycby3lqhDnQHguR3Bm4LJzy7s3DQnXVNP_p5oHYVWKRQtKMWzwgnP-KCghVwtfw12GHq5GQ/exec";
 
 const $=i=>document.getElementById(i);
 $('where').textContent=VENUE;
@@ -288,8 +331,49 @@ const tick=()=>{const d=day(),L=$('left');$('days').classList.toggle('txt',d<1);
 tick();setInterval(tick,6e4);
 
 /* the phone buttons step aside where the page already shows a register button */
-const near=new Set(),io=new IntersectionObserver(es=>{for(const e of es)near[e.isIntersecting?'add':'delete'](e.target);$('bar').classList.toggle('off',near.size>0)});
+const near=new Set(),io=new IntersectionObserver(es=>{for(const e of es)near[e.isIntersecting?'add':'delete'](e.target);$('bar').classList.toggle('off',near.size>0);$('ask').classList.toggle('off',near.has($('first'))||near.has($('register')))});
 for(const e of[document.querySelector('.hero'),$('first'),$('register')])io.observe(e);
+
+/* chat */
+if(CHAT_URL){
+ const FORM='https://forms.gle/hLpri5KsxQL2JVMX9',CALL='Sandil P.T 94461 76826\nArpitha Hanna Mathew 89434 51082';
+ /* common questions are answered here at once, without using the AI */
+ const QUICK=[
+  ['How to register',()=>day()<0?'Registration closed on January 6. For anything else, call us:\n'+CALL:'Fill this form by January 6:\n'+FORM+'\nThen call us about the advance payment:\n'+CALL],
+  ['Group size',()=>'8 to 12 members in each group. One faculty member must also come with the group.'],
+  ['Prizes',()=>'1st prize ₹15,000\n2nd prize ₹10,000\n3rd prize ₹5,000'],
+  ['Fees',()=>'The entry fee is ₹1,800 per group. Every group must pay an advance. Call us to know the amount:\n'+CALL],
+  ['Date and time',()=>'The competition is on Wednesday 13 January. Report 3 hours before it starts, and collect your chest number 30 minutes before.'+(VENUE?'\nVenue: '+VENUE:'')]];
+ const SORRY={limit:'I have answered all I can for today. Please call us:\n'+CALL,cannot:'I can\'t help with that one. For the competition, you can also call us:\n'+CALL};
+ const box=$('chat'),log=$('log'),q=$('q'),talk=[];let busy=false;
+ const pose=(s,i)=>{const[x,y,d]=POSE[i%5];s.innerHTML=`<circle cx="${x}" cy="${y}" r="14"/><path d="${d}"/>`};
+ document.querySelectorAll('.who').forEach(s=>pose(s,0));
+ /* text only, with the form and phone numbers made tappable */
+ const fill=(p,t)=>{for(const s of t.replace(/\*\*/g,'').split(/(https:\/\/forms\.gle\/\w+|94461 ?76826|89434 ?51082)/)){
+   if(/^https/.test(s)||/^\d{5} ?\d{5}$/.test(s)){const a=document.createElement('a');a.textContent=/^h/.test(s)?'Open the form':s;a.href=/^h/.test(s)?FORM:'tel:+91'+s.replace(' ','');if(/^h/.test(s)){a.target='_blank';a.rel='noopener'}p.append(a)}
+   else p.append(s)}};
+ const add=(t,me)=>{const p=document.createElement('p');if(me){p.className='me';p.textContent=t}else fill(p,t);log.append(p);
+   (me?p:p.previousElementSibling||p).scrollIntoView({block:'start'});return p};
+ const chips=()=>{const d=document.createElement('div');d.id='chips';for(const[t,f]of QUICK){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{if(busy)return;d.remove();const a=f();add(t,1);add(a);talk.push({role:'user',content:t},{role:'assistant',content:a});q.focus({preventScroll:true})};d.append(b)}log.append(d)};
+ const waiting=()=>{const p=document.createElement('p');p.className='wait';p.innerHTML='<svg class="who" viewBox="-4 0 108 150" aria-hidden="true"></svg>Thinking';log.append(p);p.scrollIntoView({block:'end'});
+   const s=p.firstChild;let i=0;pose(s,0);const t=matchMedia('(prefers-reduced-motion:reduce)').matches?0:setInterval(()=>pose(s,++i),280);return()=>{clearInterval(t);p.remove()}};
+ const send=async t=>{busy=true;$('send').disabled=true;$('chips')?.remove();add(t,1);talk.push({role:'user',content:t});const done=waiting();let r;
+   try{r=await(await fetch(CHAT_URL,{method:'POST',body:JSON.stringify({messages:talk.slice(-9)}),signal:AbortSignal.timeout(45000)})).json()}catch{r={}}
+   done();busy=false;$('send').disabled=false;
+   if(typeof r.reply==='string'){add(r.reply);talk.push({role:'assistant',content:r.reply})}
+   else{talk.pop();add(SORRY[r.error]||'I can\'t answer right now. Please try again, or call us:\n'+CALL)}};
+ $('say').onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(!t||busy)return;q.value='';send(t)};
+ const phone=matchMedia('(max-width:760px)');
+ const fit=()=>box.style.setProperty('--vh',visualViewport.height+'px');
+ if(window.visualViewport){visualViewport.addEventListener('resize',fit)}
+ let from=$('ask');
+ for(const b of[$('ask'),...document.querySelectorAll('[data-ask]')]){b.hidden=false;b.onclick=()=>{if(box.open){q.focus();return}from=b;if(window.visualViewport)fit();phone.matches?box.showModal():box.show();
+   if(!log.firstChild){add('Hi! Ask me anything about the group dance competition, in any language.');chips()}
+   $('ask').hidden=true;phone.matches?$('shut').focus():q.focus()}}
+ $('shut').onclick=()=>box.close();
+ box.onclose=()=>{$('ask').hidden=false;from.focus({preventScroll:true})};
+ box.onkeydown=e=>{if(e.key==='Escape'&&box.open){e.preventDefault();box.close()}};
+}
 }
 </script>
 </body>
