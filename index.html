@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Group dance competition at Melange 2027</title>
+<meta name="description" content="Wednesday 13 January 2027. ₹30,000 in prizes. Guest judge Suhaid Kukku. Coordinated by XCEPTION. Register by January 6.">
+<meta property="og:title" content="Group dance competition at Melange 2027">
+<meta property="og:description" content="Wednesday 13 January. ₹30,000 in prizes. Guest judge Suhaid Kukku. Register by January 6.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandilputhur.github.io/xception/">
+<meta property="og:image" content="https://sandilputhur.github.io/xception/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a2250">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a2250'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='%236ccfdf' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap">
+<style>
+/* colours taken from the poster */
+:root{--ink:#2a2250;--red:#d2232a;--teal:#5fcdb8;--sky:#6ccfdf;--blue:#84b2e6;--lilac:#a48fce;--rib:linear-gradient(90deg,var(--teal),var(--sky) 35%,var(--blue) 70%,var(--lilac));--f:Outfit,"Century Gothic","Trebuchet MS",sans-serif;--g:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{color-scheme:light;background:#fff;color:var(--ink);font:500 18px/1.5 var(--f);overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(33px,4.6vw,52px)}
+ul,ol{list-style:none;padding:0}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.navy :focus-visible{outline-color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 28px;border:2px solid;border-radius:27px;font:600 19px/1.1 var(--f);text-decoration:none;background:none;color:inherit;cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.fill{background:var(--ink);border-color:var(--ink);color:#fff}
+.navy .fill,.bar .fill{background:#fff;border-color:#fff;color:var(--ink)}
+.btn svg{width:20px;height:20px;flex:none;fill:currentColor}
+.in{max-width:1240px;margin:auto}
+.band{padding:clamp(56px,7vw,96px) var(--g)}
+.navy{background:var(--ink);color:#fff}
+.sky{background:var(--sky)}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+p{text-wrap:pretty}
+.lead{font-size:clamp(20px,2vw,24px);line-height:1.35;max-width:40ch;margin-top:14px}
+[hidden]{display:none!important}
+
+/* first screen: the poster */
+.hero{--h:clamp(620px,86svh,900px);--t:min(7.95vw,calc(var(--h)*.19));position:relative;height:var(--h);overflow:hidden}
+.hero>*{position:absolute}
+.top{z-index:4;top:18px;left:var(--g);right:var(--g);display:flex;align-items:center;gap:26px;font-weight:600}
+.top img{height:auto;flex:none}.top .mel{width:clamp(150px,17vw,236px);margin-right:auto}.top .par{width:clamp(140px,15vw,210px)}
+nav{display:flex;gap:26px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+h1{z-index:1;top:calc(38px + clamp(56px,6.4vw,88px));left:0;right:0;text-align:center;font-size:var(--t);line-height:1.12;white-space:nowrap;letter-spacing:-.022em;}
+#ribbon{left:0;bottom:0;width:100%;height:calc(var(--h)*.37);overflow:visible}#ribbon path{stroke-width:calc(var(--h)*.075)}
+#ribbon2{display:none}
+#guest{z-index:2;left:50%;top:calc(38px + clamp(56px,6.4vw,88px) + var(--t)*1.12);width:calc(var(--h)*.76);max-width:none;height:auto;margin-left:calc(var(--h)*-.37);transform-origin:50% 90%;pointer-events:none}
+.when,.judge{z-index:3;top:calc(38px + clamp(56px,6.4vw,88px) + var(--t)*1.12 + 18px);font-size:clamp(18px,min(1.7vw,calc(var(--h)*.029)),24px);line-height:1.25}
+.when{left:var(--g)}
+.when b{display:block;color:var(--red);font-weight:600;font-size:clamp(30px,min(3.4vw,calc(var(--h)*.057)),48px);line-height:1.08;margin-bottom:12px}
+.when strong{font-weight:700}
+.judge{right:var(--g)}
+.judge b{display:block;font-weight:700;font-size:clamp(34px,min(4.1vw,calc(var(--h)*.07)),58px);line-height:1.02;letter-spacing:-.015em}
+
+.strip{padding:24px var(--g)}
+.strip .in{max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:16px 36px}
+.strip b{display:block;font-size:clamp(34px,4.2vw,52px);line-height:1.08}
+.strip .go{margin-left:auto}
+
+
+/* live count: one dancer for each group */
+.count{padding-bottom:0;overflow:hidden}
+.count .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px clamp(32px,5vw,72px);align-items:end}
+.num{display:flex;align-items:flex-end;gap:18px;font-weight:600;font-size:clamp(24px,2.6vw,34px);line-height:1.08}
+.num b{font-weight:700;font-size:clamp(120px,17vw,220px);line-height:.8;letter-spacing:-.04em}
+.count .lead{margin:22px 0 clamp(36px,5vw,64px)}
+.crew{position:relative;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:18px clamp(4px,1.2vw,18px);align-items:end}
+.crew::after{content:"";position:absolute;z-index:0;left:0;right:-100vw;bottom:0;height:26px;border-radius:13px 0 0 0;background:linear-gradient(90deg,var(--teal),var(--sky) 220px,var(--blue) 440px,var(--lilac) 640px)}
+.crew button,.crew .plus{position:relative;z-index:1;padding:0 0 18px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.crew svg{display:block;width:100%;max-height:270px;fill:none;stroke:#4b417d;stroke-width:14;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 100%}
+.crew circle{fill:#4b417d;stroke:none}
+.crew .plus svg{stroke:#fff;transition:transform .12s}.crew .plus:hover svg{transform:translateY(-4px)}
+.crew .in-it svg{stroke:var(--c)}.crew .in-it circle{fill:var(--c)}
+
+/* prizes */
+.win{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 clamp(32px,6vw,88px);align-items:end;margin-top:40px}
+.pod{display:flex;align-items:flex-end;gap:clamp(6px,1vw,14px)}
+.pod div{flex:1;text-align:center}
+.pod b{display:block;font-size:clamp(25px,3.6vw,48px);line-height:1.3;white-space:nowrap}
+.pod i{display:block;font-style:normal;font-weight:600;font-size:22px;border-radius:14px 14px 0 0;padding-top:12px}
+.facts li{padding:15px 0;border-top:2px solid #2a225026;line-height:1.25}
+.facts li:last-child{padding-bottom:0}
+.facts b{display:block;font-size:clamp(28px,3vw,38px);line-height:1.15}
+
+/* main rules */
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(20px,3vw,44px);margin-top:36px}
+.rules li{font-size:20px;line-height:1.3}
+.rules b{display:block;font-size:clamp(46px,5.4vw,76px);line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(48px,5vw,72px)}
+.steps::before{content:"";position:absolute;top:0;left:0;right:calc(50% - 50vw);height:36px;border-radius:18px 0 0 18px;background:var(--ink)}
+.steps li{position:relative;padding:54px 20px 0 0}
+.steps li::before{content:"";position:absolute;top:8px;left:8px;width:20px;height:20px;border-radius:50%;background:#fff}
+.steps li:last-child::before{background:var(--red)}
+.steps b{display:block;font-size:clamp(22px,2.1vw,28px);line-height:1.12;margin-bottom:6px}
+
+/* advance payment */
+.pay .in,.reg .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(32px,6vw,88px);align-items:center}
+.people{display:grid;gap:14px}
+.people a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 26px;border-radius:26px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:20px;line-height:1.25;transition:transform .12s}
+.people a:hover{transform:translateY(-2px)}
+.people b{display:block;font-size:clamp(32px,4.2vw,52px);line-height:1.15;letter-spacing:-.015em;white-space:nowrap}
+.people svg{width:46px;height:46px;flex:none;fill:var(--ink);background:var(--teal);border-radius:50%;padding:12px}
+.people li:last-child svg{background:var(--sky)}
+
+/* register */
+.reg .in{align-items:end}
+.days{display:flex;align-items:flex-end;gap:18px;margin-top:22px;font-weight:600;font-size:clamp(24px,2.6vw,34px);line-height:1.08}
+.days b{flex:none;font-weight:700;font-size:clamp(120px,17vw,220px);line-height:.8;letter-spacing:-.04em}
+.days.txt{display:block}.days.txt b{display:block;font-size:clamp(60px,9vw,120px);line-height:1}
+.reg p{font-weight:600;font-size:24px;line-height:1.25}
+.reg ul{margin:14px 0 26px}.reg li{padding:10px 0;border-bottom:2px solid #ffffff38}
+[aria-disabled=true]{opacity:.6;pointer-events:none}
+footer{padding:24px var(--g);border-top:2px solid #ffffff26}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px;align-items:baseline}
+footer b{font-size:26px}
+
+/* always-in-reach buttons on phones */
+.bar{display:none}
+.hop{animation:hop .3s cubic-bezier(.3,0,.3,1)}
+@keyframes hop{0%{transform:none}22%{transform:scaleY(.88)}55%{transform:translateY(-9%) scaleY(1.05)}100%{transform:none}}
+
+@media(max-width:1020px){.top nav{display:none}}
+@media(max-width:760px){
+ .hero{--h:calc(149vw + 50px);--t:8.05vw}
+ .top{top:14px}.top .mel{width:39vw}.top .par{width:38vw}
+ h1{top:calc(24px + 15vw)}
+ #guest{top:calc(24px + 46vw);left:8vw;margin:0;width:91vw}
+ #ribbon{display:none}#ribbon2{display:block;left:0;bottom:-5vw;width:100%;height:auto}
+ .when,.judge{top:calc(24px + 27vw);font-size:max(14px,3.7vw)}
+ .when b{font-size:5.7vw;margin-bottom:5px}.judge b{font-size:7vw}
+ .strip .go{margin:0;width:100%}.strip .btn{flex:1 1 auto;padding:8px 12px;white-space:nowrap;font-size:17px;min-width:0}
+ .count .in,.win,.pay .in,.reg .in{grid-template-columns:minmax(0,1fr)}
+ .count .lead{margin-bottom:10px}
+ .crew{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .win{row-gap:36px}
+ .rules{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 20px}.rules b{font-size:clamp(40px,12.4vw,70px)}.rules li{font-size:18px}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .steps::before{right:auto;bottom:0;width:36px;height:auto;border-radius:18px}
+ .steps li{padding:4px 0 30px 56px}.steps li:last-child{padding-bottom:6px}
+ .people a{padding:16px 20px}
+ .bar{position:fixed;z-index:9;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;padding:8px;border-radius:35px;background:var(--ink);color:#fff;box-shadow:0 0 0 2px #fff;transition:transform .2s,visibility .2s}
+ .bar.off{transform:translateY(130%);visibility:hidden}
+ .bar .fill{flex:1}.bar .btn{padding:8px 18px}
+ footer{padding-bottom:100px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hop{animation:none}.btn,.bar,.people a{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="top"><img class="mel" src="melange.webp" width="740" height="276" alt="Melange, SJCC Cultural Fest 2027, Roots and Routes">
+    <nav aria-label="Main"><a href="#groups">Groups</a><a href="#prizes">Prizes</a><a href="#rules">Rules</a><a href="#advance">Advance payment</a><a href="#register">Register</a></nav>
+    <img class="par" src="partners.webp" width="540" height="156" alt="Media Village, SJCC and XCEPTION"></div>
+  <h1 id="title">Group dance competition</h1>
+  <svg id="ribbon" viewBox="0 180 1600 440" preserveAspectRatio="none" fill="none" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1600" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#5fcdb8"/><stop offset=".35" stop-color="#6ccfdf"/><stop offset=".7" stop-color="#84b2e6"/><stop offset="1" stop-color="#a48fce"/></linearGradient></defs>
+    <path stroke="url(#rg)" vector-effect="non-scaling-stroke" d="M-60 420C70 250 270 220 430 330S690 560 900 540 1330 470 1370 330 1290 170 1210 240 1160 470 1300 540 1520 560 1680 500"/></svg>
+  <svg id="ribbon2" viewBox="0 0 390 420" fill="none" aria-hidden="true"><defs><linearGradient id="rh" x1="0" x2="390" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#5fcdb8"/><stop offset=".35" stop-color="#6ccfdf"/><stop offset=".7" stop-color="#84b2e6"/><stop offset="1" stop-color="#a48fce"/></linearGradient></defs>
+    <path stroke="url(#rh)" stroke-width="24" d="M-20 130C20 70 80 70 120 105S190 230 240 230 362 160 362 85 310 5 290 65 300 300 420 300"/></svg>
+  <img id="guest" src="guest.webp" width="1060" height="1400" alt="Guest judge Suhaid Kukku, arms wide, in sunglasses and an embroidered jacket">
+  <div class="when"><b>Wednesday<br>13 January</b>Coordinated<br>by <strong>XCEPTION</strong><p id="where"></p></div>
+  <div class="judge">Guest judge<b>Suhaid<br>Kukku</b></div>
+</header>
+
+<section class="band sky strip" id="first" aria-label="Registration deadline">
+  <div class="in">
+    <div>Register by<b>January 6, 2027</b></div>
+    <div class="go"><a class="btn fill" data-form href="https://forms.gle/hLpri5KsxQL2JVMX9">Register your group</a><a class="btn" href="#rules">See the rules</a></div>
+  </div>
+</section>
+
+<section class="band navy count" id="groups">
+  <div class="in">
+    <div><div class="num" id="num" aria-live="polite"><b id="n"></b><span id="nl">Checking the live count</span></div>
+      <p class="lead" id="need">At least 5 groups must register, and more can join.</p></div>
+    <div class="crew" id="crew"></div>
+  </div>
+</section>
+
+<section class="band" id="prizes">
+  <div class="in">
+    <h2>₹30,000 in prizes for the top three groups</h2>
+    <div class="win"><div class="pod" id="pod"></div>
+      <ul class="facts"><li>Entry fee<b>₹1,800 per group</b></li><li>Extra marks<b>For props</b></li><li>For the groups<b>Green room</b></li></ul></div>
+  </div>
+</section>
+
+<section class="band sky" id="rules">
+  <div class="in">
+    <h2>Main rules</h2>
+    <ul class="rules">
+      <li><b>8 to 12</b>members in each group</li>
+      <li><b>8 to 10</b>minutes on stage</li>
+      <li><b>1</b>faculty member must come with every group</li>
+      <li><b>5+</b>groups must register. 5 is the minimum, and more can join.</li>
+    </ul>
+    <ol class="steps">
+      <li><b>By January 6</b>Send the registration form.</li>
+      <li><b>2 days before</b>Submit your songs.</li>
+      <li><b>3 hours before</b>Report for the competition.</li>
+      <li><b>30 minutes before</b>Collect your chest number.</li>
+      <li><b>Wednesday 13 January</b>Dance.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band pay" id="advance">
+  <div class="in">
+    <div><h2>Every group must pay an advance</h2><p class="lead">Call either of us to know the amount and how to pay it. You can ask us anything else about the competition too.</p></div>
+    <ul class="people">
+      <li><a href="tel:+919446176826"><span>Sandil P.T<b>94461 76826</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg></a></li>
+      <li><a href="tel:+918943451082"><span>Arpitha Hanna Mathew<b>89434 51082</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band navy reg" id="register">
+  <div class="in">
+    <div><h2 id="regHead">Register before January 6 ends</h2><div class="days" id="days"><b id="left"></b><span id="cap"></span></div></div>
+    <div id="prep">
+      <p>Keep these ready for the form</p>
+      <ul><li>Your email ID</li><li>Name of the college</li><li>Number of participants</li><li>Name and contact number of the person accompanying the group</li></ul>
+      <div class="go"><a class="btn fill" data-form href="https://forms.gle/hLpri5KsxQL2JVMX9">Open the form</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="navy"><div class="in"><b>XCEPTION</b><span>Melange 2027, SJCC Cultural Fest</span></div></footer>
+<div class="bar off" id="bar"><a class="btn fill" data-form href="https://forms.gle/hLpri5KsxQL2JVMX9">Register</a><a class="btn" href="#advance">Call us</a></div>
+
+<script>
+{
+/* EDIT HERE: the venue stays hidden while it is empty */
+const VENUE="";
+/* gives only the number of forms sent, nothing about who sent them */
+const COUNT_URL="";
+const MIN=5;
+
+const $=i=>document.getElementById(i);
+$('where').textContent=VENUE;
+
+/* prizes: bar heights are true to the amounts */
+$('pod').innerHTML=[['2nd',10000,'--sky'],['1st',15000,'--teal'],['3rd',5000,'--lilac']].map(([n,v,c])=>`<div><b>₹${v.toLocaleString('en-IN')}</b><i style="height:${v/15000*270}px;background:var(${c})">${n}</i></div>`).join('');
+
+/* days left, counted in India time */
+const day=()=>Math.round((Date.UTC(2027,0,6)-Date.parse(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date())+'T00:00:00Z'))/864e5);
+
+/* dancers: head position, then the lines of the body */
+const POSE=[
+ [50,18,'M50 44V86M12 12L24 40L50 48L76 40L88 12M24 143L32 114L50 86L68 114L76 143'],
+ [46,20,'M48 46L52 88M90 10L74 38L48 50L22 60L40 80M20 143L36 116L52 88L66 114L64 143'],
+ [38,20,'M42 46L52 88M6 34L20 56L43 51L70 58L92 42M50 143L48 114L52 88L78 98L94 78'],
+ [50,116,'M50 92V54M26 143L30 112L50 92L70 112L74 143M10 14L30 34L50 54L74 42L86 12'],
+ [42,34,'M44 60L50 98M8 50L22 74L45 65L70 72L88 54M24 143L22 112L50 98L78 112L92 143']];
+const HUE=['#5fcdb8','#6ccfdf','#84b2e6','#a48fce','#ffffff'];
+let shown=-1;
+const crew=n=>{const all=Math.max(MIN,Math.min(n,30));
+ $('crew').style.setProperty('--n',Math.min(all+1,10));
+ $('crew').innerHTML=Array.from({length:all},(_,i)=>{const[x,y,d]=POSE[i%5];return`<button type="button" class="${i<n?'in-it':''}" style="--c:${HUE[i%5]}" aria-label="${i<n?'Group '+(i+1)+', registered':'Place '+(i+1)+', open'}"><svg viewBox="-4 0 108 150" aria-hidden="true"><circle cx="${x}" cy="${y}" r="14"/><path d="${d}"/></svg></button>`}).join('')+(day()<0?'':'<a class="plus" data-form href="https://forms.gle/hLpri5KsxQL2JVMX9" aria-label="Add your group"><svg viewBox="-4 0 108 150" aria-hidden="true"><path d="M50 66V122M22 94H78"/></svg></a>')};
+const hop=b=>{const s=b.firstChild;s.classList.remove('hop');void s.getBoundingClientRect();s.classList.add('hop')};
+crew(0);
+$('crew').onclick=e=>{const b=e.target.closest('button');if(b)hop(b)};
+
+/* live count */
+const show=n=>{if(n===shown)return;shown=n;crew(n);
+ $('n').textContent=n;$('nl').textContent=(n===1?'group':'groups')+' registered';
+ $('need').textContent=day()<0?'Registration is over.':n>=MIN?`We have the minimum of ${MIN} groups. More groups can still join.`:`At least ${MIN} groups must register, and more can join. `+(n?`${MIN-n}\u00a0more\u00a0needed\u00a0now.`:'Be the first.');
+ [...document.querySelectorAll('.in-it')].forEach((b,i)=>setTimeout(()=>hop(b),i*140))};
+const load=async()=>{if(!COUNT_URL||document.hidden)return;
+ try{const r=await fetch(COUNT_URL),n=(await r.json()).count;if(!Number.isInteger(n)||n<0)throw 0;show(n)}
+ catch{if(shown<0){$('n').textContent='';$('nl').textContent='The live count is not loading right now'}}};
+load();setInterval(load,3e4);document.addEventListener('visibilitychange',load);
+
+/* countdown */
+const tick=()=>{const d=day(),L=$('left');$('days').classList.toggle('txt',d<1);
+ if(d>0){L.textContent=d;$('cap').textContent=(d===1?'day':'days')+' left to register'}
+ else if(d===0){L.textContent='Today';$('cap').textContent='is the last day to register'}
+ else{L.textContent='Closed';$('regHead').textContent='Registration is over';$('cap').textContent='since January 6, 2027';
+  document.querySelector('.plus')?.remove();$('need').textContent='Registration is over.';
+  for(const a of document.querySelectorAll('[data-form]')){a.textContent='Registration closed';a.removeAttribute('href');a.setAttribute('aria-disabled','true')}$('prep').hidden=true}};
+tick();setInterval(tick,6e4);
+
+/* the phone buttons step aside where the page already shows a register button */
+const near=new Set(),io=new IntersectionObserver(es=>{for(const e of es)near[e.isIntersecting?'add':'delete'](e.target);$('bar').classList.toggle('off',near.size>0)});
+for(const e of[document.querySelector('.hero'),$('first'),$('register')])io.observe(e);
+}
+</script>
+</body>
+</html>
